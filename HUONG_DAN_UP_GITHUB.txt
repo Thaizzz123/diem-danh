@@ -1,0 +1,34 @@
+HƯỚNG DẪN ĐƯA WEBSITE LÊN GITHUB PAGES (KHÔNG CẦN CÀI LẬP TRÌNH, KHÔNG CẦN GIT)
+================================================================================
+
+Tất cả các file trong file ZIP này đều nằm NGANG CẤP NHAU (không có thư mục lồng).
+Bạn có thể giải nén ra 1 thư mục rồi tải lên GitHub từng file hoặc kéo thả toàn bộ đều chạy bình thường.
+
+BƯỚC 1. Điền thông tin Supabase vào file config.js
+- Mở file "config.js" bằng Notepad.
+- Điền 2 thông tin công khai lấy từ Supabase (Project Settings > API / API Keys):
+    supabaseUrl: 'https://xxxxxxxxxxxx.supabase.co'
+    supabasePublishableKey: 'sb_publishable_xxxxxxxxxxxx'
+- Lưu file config.js lại.
+  (Tuyệt đối KHÔNG dán Secret key / service_role key vào file này!)
+
+BƯỚC 2. Tạo Repository trên GitHub
+- Vào https://github.com -> bấm dấu (+) góc trên bên phải -> New repository.
+- Đặt tên tùy ý (ví dụ: diem-danh), chọn chế độ Public -> bấm Create repository.
+
+BƯỚC 3. Tải các file trong ZIP lên GitHub
+- Trong repository vừa tạo, bấm "uploading an existing file" (hoặc Add file -> Upload files).
+- Chọn toàn bộ các file đã giải nén (hoặc up lần lượt từng nhóm nhỏ đều được vì tất cả đều ngang cấp).
+- LƯU Ý NHỚ UP CẢ FILE ".nojekyll" và "index.html" và "config.js" và toàn bộ file ".js", ".css", ".xlsx".
+- Kéo xuống dưới bấm "Commit changes".
+
+BƯỚC 4. Bật GitHub Pages
+- Trên thanh trên cùng của repository -> bấm tab "Settings".
+- Ở thanh menu bên trái -> bấm "Pages".
+- Mục "Build and deployment -> Source": chọn "Deploy from a branch".
+- Mục "Branch": chọn "main" và "/ (root)" -> bấm "Save".
+- Chờ khoảng 30–60 giây rồi tải lại trang Settings > Pages, bạn sẽ thấy link web:
+    https://<ten-github-cua-ban>.github.io/<ten-repo>/
+
+BƯỚC 5. Cài đặt Backend Supabase (1 lần duy nhất)
+- Giải nén file "diem-danh-cai-dat-supabase-ngang-cap.zip" và làm theo file "HUONG_DAN_SUPABASE.txt" bên trong.
