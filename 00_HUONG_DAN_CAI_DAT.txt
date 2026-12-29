@@ -1,0 +1,30 @@
+HƯỚNG DẪN CÀI ĐẶT TRỌN BỘ (CHỈ 1 FILE ZIP DUY NHẤT - TẤT CẢ FILE NGANG CẤP)
+=============================================================================
+
+Toàn bộ file trong file ZIP này đều nằm NGANG CẤP (không có thư mục lồng).
+
+PHẦN 1. CÀI ĐẶT SUPABASE (TRÊN TRÌNH DUYỆT https://supabase.com - KHÔNG CẦN CLI)
+---------------------------------------------------------------------------------
+1. Tạo dự án mới trên https://supabase.com (chọn Region: Southeast Asia - Singapore, gói Free).
+2. Vào SQL Editor -> New query -> mở file "1_chay_trong_SQL_Editor.sql", copy dán toàn bộ -> bấm Run.
+3. Vào Authentication -> Sign In / Providers -> TẮT "Allow new users to sign up" -> bấm Save.
+4. Vào Authentication -> Users -> Add user -> Create new user:
+   - Nhập email & mật khẩu quản trị lớp trưởng -> tích "Auto Confirm User" -> bấm Create user.
+5. Vào Edge Functions -> Deploy a new function -> Via Editor:
+   - Tạo function tên "qr-session": copy dán toàn bộ file "2_edge_function_qr-session.ts" -> bấm Deploy -> vào Settings/Details của function TẮT "Verify JWT".
+   - Tạo function tên "attendance-public": copy dán toàn bộ file "3_edge_function_attendance-public.ts" -> bấm Deploy -> vào Settings/Details của function TẮT "Verify JWT".
+6. (Khuyên dùng) Vào Edge Functions -> Secrets -> thêm secret:
+   - Key: ALLOWED_ORIGINS
+   - Value: https://<ten-github-cua-ban>.github.io
+
+PHẦN 2. ĐƯA WEBSITE LÊN GITHUB PAGES (KHÔNG CẦN CÀI NODE / GIT)
+---------------------------------------------------------------------------------
+1. Mở file "config.js" bằng Notepad, điền đúng 2 dòng lấy tại Supabase > Project Settings > API / API Keys:
+   - supabaseUrl: 'https://xxxxxxxxxxxx.supabase.co'
+   - supabasePublishableKey: 'sb_publishable_xxxxxxxxxxxx'
+   (TUYỆT ĐỐI KHÔNG dán Secret key / service_role key vào config.js!)
+2. Vào https://github.com -> tạo repository mới (chế độ Public, ví dụ: diem-danh).
+3. Bấm Add file -> Upload files -> tải toàn bộ các file web trong ZIP này lên (index.html, config.js, .nojekyll, mau-danh-sach-diem-danh.xlsx và toàn bộ file .js, .css).
+   (Tất cả đều ngang cấp nên up từng file một hay kéo hết một lần đều chạy bình thường, không lỗi!)
+4. Bấm Commit changes -> vào Settings -> Pages -> Source chọn "Deploy from a branch" -> Branch chọn "main" và "/ (root)" -> bấm Save.
+5. Chờ 30-60 giây rồi mở link https://<ten-github-cua-ban>.github.io/<ten-repo>/ và đăng nhập!
